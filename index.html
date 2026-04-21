@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikkah Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0b08;
+    --bg-soft: #1a130d;
+    --panel: rgba(24, 17, 11, 0.72);
+    --panel-border: rgba(234, 198, 120, 0.24);
+    --text: #f8f1e7;
+    --muted: #d7c2a4;
+    --gold: #e6c07a;
+    --gold-strong: #f4d9a0;
+    --accent: #b88449;
+    --shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(230, 192, 122, 0.12), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(184, 132, 73, 0.16), transparent 24%),
+      linear-gradient(135deg, #050404 0%, #120d09 42%, #1b130d 100%);
+  }
+
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  body::before {
+    background:
+      linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.02) 18%, transparent 40%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 110px);
+    opacity: 0.45;
+  }
+
+  body::after {
+    background: radial-gradient(circle at center, rgba(244, 217, 160, 0.14), transparent 50%);
+    animation: ambientGlow 8s ease-in-out infinite;
+  }
+
+  @keyframes ambientGlow {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.78; }
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015), rgba(255,255,255,0.015)),
+      radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: auto, 16px 16px;
+    mix-blend-mode: soft-light;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -2;
+  }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  /* ── Entry Screen ── */
+  .entry-screen {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(rgba(6,4,2,0.76), rgba(6,4,2,0.9)),
+      radial-gradient(circle at center, rgba(230,192,122,0.12), transparent 45%);
+    z-index: 10;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  .entry-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .entry-card {
+    width: min(92vw, 540px);
+    padding: 42px 34px;
+    border: 1px solid var(--panel-border);
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(37,28,19,0.82), rgba(16,11,8,0.9));
+    box-shadow: var(--shadow);
+    text-align: center;
+    backdrop-filter: blur(16px);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    border: 1px solid rgba(230,192,122,0.22);
+    border-radius: 999px;
+    color: var(--gold-strong);
+    letter-spacing: 0.22em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .entry-card h1, .slide h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .entry-card h1 {
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+
+  .entry-card p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 38ch;
+    margin: 0 auto 28px;
+  }
+
+  .guest-form {
+    display: grid;
+    gap: 14px;
+    width: min(100%, 360px);
+    margin: 0 auto;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid rgba(230,192,122,0.24);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    font: inherit;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .name-input::placeholder { color: rgba(215,194,164,0.7); }
+
+  .name-input:focus {
+    border-color: rgba(244,217,160,0.65);
+    box-shadow: 0 0 0 4px rgba(230,192,122,0.12);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .enter-button {
+    appearance: none;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #24180e;
+    background: linear-gradient(135deg, var(--gold-strong), var(--accent));
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 12px 28px rgba(184,132,73,0.34);
+  }
+
+  .enter-button:hover,
+  .enter-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(184,132,73,0.42);
+    outline: none;
+  }
+
+  /* ── Slideshow ── */
+  .slideshow {
+    position: relative;
+    height: 100vh;
+    height: var(--app-height, 100vh);
+    min-height: 100dvh;
+    isolation: isolate;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+    padding: clamp(24px, 4vw, 32px) clamp(16px, 3vw, 20px) clamp(72px, 10vw, 96px);
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .slide-shell {
+    width: min(100%, 980px);
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 32px;
+    border: 1px solid var(--panel-border);
+    background:
+      linear-gradient(180deg, rgba(36,25,16,0.72), rgba(16,11,8,0.8)),
+      radial-gradient(circle at top, rgba(230,192,122,0.08), transparent 48%);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+  }
+
+  .slide-shell.centered { text-align: center; }
+
+  .bismillah {
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: clamp(1.95rem, 5vw, 4rem);
+    line-height: 1.85;
+    color: var(--gold-strong);
+    text-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+
+  .slide h2 {
+    font-size: clamp(2.4rem, 4vw, 4.3rem);
+    margin-bottom: 12px;
+  }
+
+  .lede {
+    color: var(--gold-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.77rem;
+    margin-bottom: 18px;
+  }
+
+  .body-copy {
+    max-width: 52ch;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+
+  .guest-name {
+    margin-bottom: 14px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold-strong);
+    line-height: 1.1;
+  }
+
+  .names {
+    margin-top: 24px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--gold-strong);
+    line-height: 1.15;
+  }
+
+  .ampersand {
+    display: block;
+    font-size: 1.3rem;
+    letter-spacing: 0.22em;
+    color: rgba(248,241,231,0.74);
+    text-transform: uppercase;
+    margin: 6px 0;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 26px;
+  }
+
+  .detail-card {
+    padding: 20px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(230,192,122,0.16);
+  }
+
+  .detail-card span { display: block; }
+
+  .detail-card .label {
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-strong);
+    text-transform: uppercase;
+  }
+
+  .detail-card .value {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.45rem;
+  }
+
+  .calendar-wrap {
+    margin-top: 28px;
+    width: min(100%, 560px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .calendar-head {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+    color: rgba(248,241,231,0.68);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+
+  .day {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: rgba(248,241,231,0.88);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .day.is-empty { background: transparent; border-color: transparent; }
+
+  .day.is-event {
+    color: #2a1b0c;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-strong), #c9954d);
+    border-color: rgba(255,240,210,0.4);
+    box-shadow: 0 10px 25px rgba(201,149,77,0.34);
+  }
+
+  .day:not(.is-empty):hover {
+    transform: translateY(-2px);
+    border-color: rgba(230,192,122,0.32);
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .time-box {
+    padding: 22px 16px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(230,192,122,0.16);
+    text-align: center;
+  }
+
+  .time-box strong {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--gold-strong);
+  }
+
+  .time-box span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    color: rgba(248,241,231,0.7);
+    font-size: 0.95rem;
+  }
+
+  /* ── Music Panel ── */
+  .music-panel {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    width: min(92vw, 300px);
+    padding: 14px 16px;
+    border-radius: 22px;
+    border: 1px solid rgba(230,192,122,0.18);
+    background: rgba(19,13,9,0.82);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.24);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .music-panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .music-toggle {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(230,192,122,0.3);
+    background: rgba(244,217,160,0.1);
+    color: var(--gold-strong);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.25s ease, transform 0.25s ease;
+    font-size: 1.1rem;
+  }
+
+  .music-toggle:hover { background: rgba(244,217,160,0.2); transform: scale(1.08); }
+
+  .music-info { min-width: 0; }
+
+  .music-label {
+    display: block;
+    color: var(--gold-strong);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .music-track {
+    color: var(--muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── Slide Nav ── */
+  .slide-nav {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 4;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(230,192,122,0.42);
+    background: rgba(255,255,255,0.16);
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .dot.active { background: var(--gold-strong); transform: scale(1.15); }
+
+  /* ── Responsive ── */
+  @media (max-width: 860px) {
+    .entry-card { padding: 36px 26px; }
+    .slide-shell { padding: 24px; }
+    .detail-grid, .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    body { overflow: auto; }
+
+    .entry-card {
+      width: min(92vw, 540px);
+      padding: 30px 20px;
+      border-radius: 24px;
+    }
+
+    .entry-card h1 { font-size: clamp(2.1rem, 10vw, 3rem); }
+    .guest-form { width: 100%; }
+
+    .slideshow, .slide { height: auto; min-height: 100vh; }
+
+    .slide {
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-right: 12px;
+      padding-bottom: max(78px, calc(78px + env(safe-area-inset-bottom)));
+      padding-left: 12px;
+    }
+
+    .entry-card p, .body-copy { font-size: 0.95rem; line-height: 1.65; }
+
+    .slide-shell { border-radius: 24px; padding: 22px 16px; width: 100%; }
+
+    .bismillah { font-size: clamp(1.6rem, 8vw, 2.4rem); line-height: 1.7; }
+    .slide h2 { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.05; }
+    .lede { font-size: 0.68rem; letter-spacing: 0.2em; margin-bottom: 14px; }
+    .names { font-size: clamp(1.8rem, 8.5vw, 2.6rem); margin-top: 18px; }
+    .guest-name { font-size: clamp(1.8rem, 8.5vw, 2.5rem); }
+    .ampersand { font-size: 0.95rem; }
+
+    .detail-grid, .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .detail-card, .time-box { padding: 16px 12px; border-radius: 18px; }
+    .detail-card .value { font-size: 1.18rem; }
+
+    .calendar-head, .calendar-grid { gap: 6px; }
+    .calendar-head { font-size: 0.62rem; letter-spacing: 0.1em; }
+    .day { min-height: 38px; border-radius: 10px; font-size: 0.84rem; }
+
+    .time-box strong { font-size: clamp(1.7rem, 8vw, 2.3rem); }
+    .time-box span { font-size: 0.66rem; letter-spacing: 0.14em; }
+
+    .footer-note { margin-top: 18px; font-size: 0.84rem; line-height: 1.5; }
+    .slide-nav { gap: 8px; }
+    .dot { width: 9px; height: 9px; }
+
+    .music-panel { top: 14px; right: 14px; left: 14px; width: auto; }
+  }
+
+  @media (max-width: 420px) {
+    .slide { padding-bottom: max(72px, calc(72px + env(safe-area-inset-bottom))); }
+    .detail-grid, .countdown { grid-template-columns: 1fr; }
+    .calendar-head { font-size: 0.56rem; }
+    .day { min-height: 34px; font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Hidden audio element — plays after user gesture -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Entry Screen -->
+  <div class="entry-screen" id="entryScreen">
+    <div class="entry-card">
+      <span class="eyebrow">Wedding Invitation</span>
+      <h1>Nikkah Ceremony</h1>
+      <p>With gratitude to Allah, our families warmly invite you to share in a beautiful new beginning.</p>
+      <div class="guest-form">
+        <input class="name-input" id="guestNameInput" type="text" placeholder="Enter your name" autocomplete="name">
+        <button class="enter-button" type="button" id="enterButton">Accept Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Panel (shown after entry) -->
+  <div class="music-panel" id="musicPanel" aria-label="Music controls">
+    <button class="music-toggle" id="musicToggle" aria-label="Pause music" title="Toggle music">
+      ♪
+    </button>
+    <div class="music-info">
+      <span class="music-label">Background Music</span>
+      <span class="music-track" id="musicTrack">Playing…</span>
+    </div>
+  </div>
+
+  <!-- Slideshow -->
+  <main class="slideshow" aria-label="Nikkah invitation slideshow">
+
+    <section class="slide active">
+      <div class="slide-shell centered">
+        <p class="lede">In the Name of Allah</p>
+        <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+        <p class="body-copy" style="margin-top: 18px;">
+          In the name of Allah, the Most Compassionate, the Most Merciful.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-shell centered">
+        <p class="lede">A Personal Invitation</p>
+        <div class="guest-name" id="guestNameDisplay">Dear Guest,</div>
+        <p class="body-copy">
+          With the blessings of Allah, we warmly invite you to share in our joy at our Nikkah ceremony.
+        </p>
+        <div class="detail-grid" style="margin-top: 28px;">
+          <article class="detail-card">
+            <span class="label">Date</span>
+            <span class="value">Sunday, 17 May 2026</span>
+          </article>
+          <article class="detail-card">
+            <span class="label">Venue</span>
+            <span class="value">Riwaj Marquee</span>
+          </article>
+          <article class="detail-card">
+            <span class="label">City</span>
+            <span class="value">Dera Ismail Khan</span>
+          </article>
+        </div>
+        <p class="body-copy" style="margin-top: 22px;">Looking forward to celebrating with you!</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-shell centered">
+        <p class="lede">Joyfully Announcing</p>
+        <h2>Alhamdulillah</h2>
+        <p class="body-copy">
+          By the grace of Allah, the date for the Nikkah ceremony has been lovingly set.
+        </p>
+        <div class="names">
+          Wahab Ahmad
+          <span class="ampersand">and</span>
+          Aneela Aiman
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-shell centered">
+        <p class="lede">A Cherished Moment</p>
+        <h2>Two Hearts, One Du'a</h2>
+        <p class="body-copy">
+          Your presence, prayers, and blessings would mean a great deal as we gather to witness this sacred union.
+        </p>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <span class="label">Occasion</span>
+            <span class="value">Nikkah Ceremony</span>
+          </article>
+          <article class="detail-card">
+            <span class="label">Month</span>
+            <span class="value">May 2026</span>
+          </article>
+          <article class="detail-card">
+            <span class="label">Blessings</span>
+            <span class="value">Requested</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-shell centered">
+        <p class="lede">Save the Date</p>
+        <h2>Sunday, 17 May 2026</h2>
+        <p class="body-copy">Please mark your calendar for a day of faith, gratitude, and family celebration.</p>
+        <div class="calendar-wrap">
+          <div class="calendar-head" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="May 2026 calendar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-shell centered">
+        <p class="lede">Until the Celebration</p>
+        <h2>Nikkah Countdown</h2>
+        <p class="body-copy">Counting the days until this beautiful beginning, Insha'Allah.</p>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><strong>00</strong><span>Days</span></div>
+          <div class="time-box"><strong>00</strong><span>Hours</span></div>
+          <div class="time-box"><strong>00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong>00</strong><span>Seconds</span></div>
+        </div>
+        <p class="footer-note">Nikkah Ceremony at 7:00 PM</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide navigation dots -->
+  <div class="slide-nav" id="slideNav" aria-label="Slide navigation"></div>
+
+<script>
+  /* ── Viewport height helper ── */
+  function syncViewportHeight() {
+    document.documentElement.style.setProperty("--app-height", `${window.innerHeight}px`);
+  }
+  syncViewportHeight();
+  window.addEventListener("resize", syncViewportHeight);
+  window.addEventListener("orientationchange", syncViewportHeight);
+
+  /* ── Slides ── */
+  const slides      = Array.from(document.querySelectorAll(".slide"));
+  const nav         = document.getElementById("slideNav");
+  const slideDuration = 7000;
+  let activeIndex   = 0;
+  let slideTimer    = null;
+
+  function renderDots() {
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot";
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => { showSlide(i); restartSlideshow(); });
+      nav.appendChild(dot);
+    });
+  }
+
+  function showSlide(index) {
+    slides.forEach((s, i) => {
+      s.classList.toggle("active", i === index);
+      nav.children[i].classList.toggle("active", i === index);
+    });
+    activeIndex = index;
+  }
+
+  function nextSlide() {
+    showSlide((activeIndex + 1) % slides.length);
+  }
+
+  function restartSlideshow() {
+    clearInterval(slideTimer);
+    slideTimer = setInterval(nextSlide, slideDuration);
+  }
+
+  /* ── Music ── */
+  const bgMusic     = document.getElementById("bgMusic");
+  const musicPanel  = document.getElementById("musicPanel");
+  const musicToggle = document.getElementById("musicToggle");
+  const musicTrack  = document.getElementById("musicTrack");
+  let musicPlaying  = false;
+
+  function startMusic() {
+    bgMusic.volume = 0;
+    bgMusic.play().then(() => {
+      musicPlaying = true;
+      musicPanel.classList.add("visible");
+      musicToggle.setAttribute("aria-label", "Pause music");
+      musicToggle.textContent = "♪";
+      musicTrack.textContent = "Playing…";
+      // Fade in volume smoothly
+      let vol = 0;
+      const fadeIn = setInterval(() => {
+        vol = Math.min(vol + 0.05, 0.7);
+        bgMusic.volume = vol;
+        if (vol >= 0.7) clearInterval(fadeIn);
+      }, 120);
+    }).catch(() => {
+      // Autoplay blocked — show panel with a play prompt
+      musicPanel.classList.add("visible");
+      musicTrack.textContent = "Tap ♪ to play";
+      musicToggle.setAttribute("aria-label", "Play music");
+    });
+  }
+
+  musicToggle.addEventListener("click", () => {
+    if (musicPlaying) {
+      bgMusic.pause();
+      musicPlaying = false;
+      musicToggle.textContent = "▶";
+      musicToggle.setAttribute("aria-label", "Play music");
+      musicTrack.textContent = "Paused";
+    } else {
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        musicToggle.textContent = "♪";
+        musicToggle.setAttribute("aria-label", "Pause music");
+        musicTrack.textContent = "Playing…";
+      });
+    }
+  });
+
+  /* ── Entry screen ── */
+  const entryScreen      = document.getElementById("entryScreen");
+  const enterButton      = document.getElementById("enterButton");
+  const guestNameInput   = document.getElementById("guestNameInput");
+  const guestNameDisplay = document.getElementById("guestNameDisplay");
+
+  function launch() {
+    const name = guestNameInput.value.trim();
+    guestNameDisplay.textContent = (name || "Dear Guest") + ",";
+    entryScreen.classList.add("hidden");
+    showSlide(0);
+    restartSlideshow();
+    startMusic(); // ← triggered by user gesture: browsers allow this
+  }
+
+  enterButton.addEventListener("click", launch);
+  guestNameInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); launch(); }
+  });
+
+  renderDots();
+  showSlide(0);
+
+  /* ── Calendar ── */
+  const calendarGrid = document.getElementById("calendarGrid");
+  const firstDayIndex = 5; // May 1 2026 is a Friday (index 5 in Sun–Sat)
+  const daysInMonth  = 31;
+  const eventDay     = 17;
+
+  for (let i = 0; i < firstDayIndex; i++) {
+    const blank = document.createElement("div");
+    blank.className = "day is-empty";
+    blank.setAttribute("aria-hidden", "true");
+    calendarGrid.appendChild(blank);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cell = document.createElement("div");
+    cell.className = "day";
+    cell.textContent = day;
+    if (day === eventDay) {
+      cell.classList.add("is-event");
+      cell.setAttribute("aria-label", `${day} May 2026, Nikkah day`);
+    }
+    calendarGrid.appendChild(cell);
+  }
+
+  /* ── Countdown ── */
+  const countdownBoxes = Array.from(document.querySelectorAll(".time-box strong"));
+  const targetDate = new Date("2026-05-17T20:00:00"); // 8:00 PM
+
+  function updateCountdown() {
+    const diff = Math.max(0, targetDate - new Date());
+    const days    = Math.floor(diff / 86400000);
+    const hours   = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000)  / 60000);
+    const seconds = Math.floor((diff % 60000)    / 1000);
+    [days, hours, minutes, seconds].forEach((v, i) => {
+      countdownBoxes[i].textContent = String(v).padStart(2, "0");
+    });
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ── Particles ── */
+  const canvas = document.getElementById("particles");
+  const ctx    = canvas.getContext("2d");
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = Array.from({ length: 70 }, () => ({
+      x:        Math.random() * canvas.width,
+      y:        Math.random() * canvas.height,
+      radius:   Math.random() * 2 + 0.4,
+      velocity: Math.random() * 0.6 + 0.15,
+      alpha:    Math.random() * 0.5 + 0.2
+    }));
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(244, 217, 160, ${p.alpha})`;
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+      p.y += p.velocity;
+      if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+    });
+    requestAnimationFrame(drawParticles);
+  }
+
+  resizeCanvas();
+  createParticles();
+  drawParticles();
+
+  window.addEventListener("resize", () => { resizeCanvas(); createParticles(); });
+</script>
+</body>
+</html>
